@@ -1,0 +1,699 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>
+
+De Hyprland a Niri: migración, instalación y configuración
+
+</title>
+
+<link rel="canonical" href="https://vctrsnts.github.io/posts/2026-11-28-hyprland-niri/">
+
+
+
+
+
+
+<meta name="description" content="Esto no es i3, no es Sway, no es Hyprland, pero hablaremos de todos ellos antes de llegar a Niri">
+
+
+
+
+
+<meta name="author" content="Vctrsnts">
+<meta property="article:author" content="Vctrsnts">
+
+
+
+
+
+<link rel="me" href="https://mastodon.online/@vsantos">
+
+
+
+<link rel="me" href="https://codeberg.org/vctrsnts">
+
+
+
+<link rel="me" href="https://github.com/vctrsnts">
+
+
+
+<link rel="me" href="https://bsky.app/profile/vctrsnts.bsky.social">
+
+
+
+<meta name="fediverse:creator" content="@vsantos@mastodon.online">
+
+
+
+<link rel="me" href="https://app.wafrn.net/blog/vctrsnts">
+
+
+
+
+<meta property="og:title" content="De Hyprland a Niri: migración, instalación y configuración">
+<meta property="og:description" content="Esto no es i3, no es Sway, no es Hyprland, pero hablaremos de todos ellos antes de llegar a Niri">
+<meta property="og:url" content="https://vctrsnts.github.io/posts/2026-11-28-hyprland-niri/">
+<meta property="og:site_name" content="Si lo haces, hazlo bien!">
+
+
+<meta property="og:type" content="article">
+
+
+<meta property="article:published_time" content="2026-11-28T00:00:00&#43;01:00">
+
+
+
+
+<meta property="article:tag" content="Niri">
+
+<meta property="article:tag" content="Hyprland">
+
+<meta property="article:tag" content="Arch">
+
+
+
+
+
+
+<meta property="og:image" content="https://vctrsnts.github.io/images/logo_post.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="De Hyprland a Niri: migración, instalación y configuración">
+<meta name="twitter:description" content="Esto no es i3, no es Sway, no es Hyprland, pero hablaremos de todos ellos antes de llegar a Niri">
+
+
+<meta name="twitter:image" content="https://vctrsnts.github.io/images/logo_post.png">
+
+
+
+
+
+
+<link rel="icon" href="/images/favicon.ico">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+
+<script defer
+        src="https://umami.ahnenerbe.duckdns.org/script.js"
+        data-website-id="6608b7e7-8981-44c1-965f-4266bfc3bab5">
+</script>
+
+
+</head>
+<body>
+  
+
+<header class="site-header">
+  <a class="site-title" href="/">
+    ▍>_ Si lo haces, hazlo bien!
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="/posts/">Posts</a>
+    <a href="/colophon/">Colophon</a>
+    <a href="/search/">Search</a>
+    <a href="/index.xml">Feed</a>
+  </nav>
+</header>
+
+  <main>
+    
+
+<article class="h-entry">
+  <header class="post-header">
+    <h1 class="p-name">De Hyprland a Niri: migración, instalación y configuración</h1>
+    <p class="meta">
+      <time class="dt-published" datetime="2026-11-28">
+        2026-11-28
+      </time>
+      · 15 min
+      
+      
+        · <a class="p-category" href="/categories/linux/">@Linux</a>
+      
+
+      
+        ·
+        <a href="/tags/niri/">#Niri</a> <a href="/tags/hyprland/">#Hyprland</a> <a href="/tags/arch/">#Arch</a>
+      
+
+      
+    </p>
+  </header>
+
+  <section class="e-content">
+    <p>Este es un nuevo artículo, aunque un poco alejado de lo que he publicado últimamente. En él explicaré la migración de Hyprland a Niri, el gestor de ventanas que venía utilizando desde mis inicios en <a href="/posts/2025-11-04-arch-debian">Arch Linux</a>.</p>
+<h2 id="-introducción">◇ Introducción</h2>
+<p>Después de utilizar Hyprland en Arch Linux, y viendo los últimos <a href="https://github.com/hyprwm/Hyprland/issues/6186">movimientos</a> de su creador, me propuse probar una alternativa. Y esa alternativa no es otra que <strong>Niri</strong>.</p>
+<p>Como he explicado en otros <a href="/posts/2025-09-15-i3wm-sway-1">artículos</a>, ya había utilizado <strong>I3-wm</strong> y <strong>Sway</strong>, y esos conocimientos me facilitaron dar el salto a Hyprland. Además, conseguí mantener un escritorio bastante sencillo, con una distribución de aplicaciones adaptada a mi forma de trabajar.</p>
+<p>Pero, viendo los <a href="https://www.reddit.com/r/hyprland/comments/1t8k5rc/anyone_else_hate_that_hyprland_is_moving_to_lua">bandazos</a> que ha ido dando el creador de Hyprland, empecé a interesarme por otros gestores. El que más <em>hype</em> tiene en estos momentos es <strong>Niri</strong>, así que decidí probarlo para comprobar si es cierto todo lo que se dice de él.</p>
+<p>Niri propone una organización diferente a la que estamos acostumbrados: las ventanas se organizan en columnas verticales que se distribuyen horizontalmente dentro de cada espacio de trabajo (<em>workspace</em>), permitiéndonos desplazarnos de izquierda a derecha. Los espacios de trabajo, por su parte, se organizan verticalmente.</p>
+<p>Lo que sí tenía claro era que no quería cambiar mi escritorio por completo ni empezar desde cero. Mi intención era conservar las aplicaciones, los atajos de teclado y buena parte de las personalizaciones que ya tenía, adaptándolas a la filosofía de Niri.</p>
+<p>También tenía claro que, mientras estuviera haciendo pruebas con Niri, quería mantener Hyprland instalado y funcionando. Así, si en algún momento tenía algún problema grave que me impidiera acceder a Niri, siempre tendría un salvavidas al que recurrir para solucionar los errores que fueran apareciendo.</p>
+<p>Así que en este artículo os voy a explicar el proceso de migración, configuración y los ajustes que he realizado en mi nuevo gestor de ventanas.</p>
+<h2 id="-preparando-el-sistema">◇ Preparando el sistema</h2>
+<p>Antes de empezar, hay que tener claro que Niri es un gestor de ventanas para Wayland. No es un escritorio completo como KDE o GNOME, por lo que algunas de las herramientas que utilizamos habitualmente, como la barra de estado, el lanzador de aplicaciones, las notificaciones o la pantalla de bloqueo, tendremos que configurarlas nosotros mismos y por separado.</p>
+<p>En mi caso, ya disponía de buena parte de estas herramientas gracias a la configuración que utilizaba en Hyprland.</p>
+<p>Un resumen de las aplicaciones que utilizo normalmente en Hyprland es el siguiente:</p>
+<ul>
+<li>Kitty como terminal.</li>
+<li>Waybar como barra de estado.</li>
+<li>Wofi como lanzador de aplicaciones.</li>
+<li>Mako como gestor de notificaciones.</li>
+<li>Thunar como gestor de archivos.</li>
+<li>GTKLock para el bloqueo de pantalla.</li>
+<li>Swaybg para la gestión de los fondos de pantalla.</li>
+<li>Swayidle para el control de la inactividad del equipo.</li>
+<li>Grim y Slurp para realizar capturas de pantalla.</li>
+</ul>
+<p>La idea es reutilizar el máximo número posible de estas aplicaciones, evitando incorporar dependencias adicionales sin necesidad.</p>
+<h2 id="-instalación-de-niri">◇ Instalación de Niri</h2>
+<p>La instalación en Arch Linux ha sido muy sencilla. Además, si ya tienes Hyprland instalado, tampoco tendrás que instalar demasiadas cosas adicionales.</p>
+<p>Lo primero que te aconsejo es actualizar el sistema para tenerlo al día. Después, pasaremos a instalar Niri junto con Xwayland Satellite:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; sudo pacman -Syu niri xwayland-satellite
+</span></span></code></pre></div><p><code>xwayland-satellite</code> permite ejecutar aplicaciones que todavía necesitan Xwayland dentro de una sesión Wayland.</p>
+<p>Una vez instalados los paquetes, comprobé que Niri estuviera disponible y que el sistema reconociera su sesión.</p>
+<p>En mi caso utilizo Ly como gestor de inicio de sesión. Ya tenía instalado el paquete porque lo había utilizado anteriormente con Hyprland, pero me faltaba comprobar que tuviera disponible el inicio de sesión con Niri:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user@apolo ~&gt; ls -l /usr/share/wayland-sessions/niri.desktop
+</span></span></code></pre></div><p>Este archivo es el que permite seleccionar Niri a través de Ly, sin tener que modificar el funcionamiento de Hyprland.</p>
+<blockquote>
+<p><strong>Nota</strong></p>
+<p>Ya lo he comentado, pero no desinstalé Hyprland ni sustituí su configuración. Quería conservarlo como alternativa mientras probaba Niri.</p>
+</blockquote>
+<h2 id="-organizando-los-archivos-de-configuración">◇ Organizando los archivos de configuración</h2>
+<p>Después de la instalación, lo primero que hice fue crear el directorio donde tendría los archivos de configuración de Niri.</p>
+<p>La configuración inicial se encuentra en:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user@apolo ~&gt; vi ~/.config/niri/config.kdl
+</span></span></code></pre></div><p>No quería tener toda la configuración en un único archivo, sino mantener la misma estructura que utilizaba en Hyprland: varios archivos para gestionar los diferentes módulos. De esta manera, resulta más fácil localizar y gestionar cada apartado, lo que también simplifica todo el proceso de configuración.</p>
+<p>La estructura que estoy utilizando es la siguiente:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/.config/niri/
+</span></span><span style="display:flex;"><span>├── config.kdl
+</span></span><span style="display:flex;"><span>├── scripts/
+</span></span><span style="display:flex;"><span>│   └── wallpaper.sh
+</span></span><span style="display:flex;"><span>└── modules/
+</span></span><span style="display:flex;"><span>    ├── 01-input.kdl
+</span></span><span style="display:flex;"><span>    ├── 02-outputs.kdl
+</span></span><span style="display:flex;"><span>    ├── 03-layout.kdl
+</span></span><span style="display:flex;"><span>    ├── 04-workspaces.kdl
+</span></span><span style="display:flex;"><span>    ├── 05-window-rules.kdl
+</span></span><span style="display:flex;"><span>    ├── 06-binds.kdl
+</span></span><span style="display:flex;"><span>    ├── 07-autostart.kdl
+</span></span><span style="display:flex;"><span>    ├── 08-general.kdl
+</span></span><span style="display:flex;"><span>    ├── 09-idle.kdl
+</span></span><span style="display:flex;"><span>    ├── 10-applications.kdl
+</span></span><span style="display:flex;"><span>    └── 11-animations.kdl
+</span></span></code></pre></div><p>El archivo principal se encarga de incluir los módulos:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">include &#34;modules/01-input.kdl&#34;
+include &#34;modules/02-outputs.kdl&#34;
+include &#34;modules/03-layout.kdl&#34;
+include &#34;modules/04-workspaces.kdl&#34;
+include &#34;modules/05-window-rules.kdl&#34;
+include &#34;modules/06-binds.kdl&#34;
+include &#34;modules/09-idle.kdl&#34;
+include &#34;modules/10-applications.kdl&#34;
+include &#34;modules/11-animations.kdl&#34;
+</code></pre><p>Cada archivo tiene una responsabilidad concreta:</p>
+<ul>
+<li><code>01-input.kdl</code>: teclado y distribución.</li>
+<li><code>02-outputs.kdl</code>: configuración del monitor.</li>
+<li><code>03-layout.kdl</code>: distribución y apariencia de las ventanas.</li>
+<li><code>04-workspaces.kdl</code>: espacios de trabajo.</li>
+<li><code>05-window-rules.kdl</code>: reglas específicas para las aplicaciones.</li>
+<li><code>06-binds.kdl</code>: atajos de teclado.</li>
+<li><code>07-autostart.kdl</code>: apartado reservado para el inicio automático.</li>
+<li><code>08-general.kdl</code>: opciones generales.</li>
+<li><code>09-idle.kdl</code>: bloqueo por inactividad.</li>
+<li><code>10-applications.kdl</code>: aplicaciones que se inician con la sesión.</li>
+<li><code>11-animations.kdl</code>: animaciones.</li>
+</ul>
+<p>Esta separación me permite mantener una configuración más ordenada, fácil de gestionar y de mantener.</p>
+<h3 id="-configuración-del-teclado-y-el-monitor">◈ Configuración del teclado y el monitor</h3>
+<p>En el archivo <code>01-input.kdl</code> configuré la distribución española del teclado y activé Bloq Num:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">input {
+  keyboard {
+    xkb {
+      layout &#34;es&#34;
+    }
+    numlock
+  }
+}
+</code></pre><p>En <code>02-outputs.kdl</code> definí mi único y principal monitor:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">output &#34;DP-4&#34; {
+  mode &#34;1920x1080@60&#34;
+  scale 1
+  position x=0 y=0
+}
+</code></pre><p>De esta manera, Niri utiliza una resolución de 1920 × 1080 a 60 Hz y una escala del 100 %.</p>
+<h3 id="-adaptando-la-distribución-de-ventanas">◈ Adaptando la distribución de ventanas</h3>
+<p>Este fue uno de los cambios más interesantes respecto a Hyprland.</p>
+<p>Niri organiza los espacios de trabajo (<em>workspaces</em>) en vertical y, dentro de ellos, distribuye las ventanas en columnas horizontales.</p>
+<p>Mi intención era mantener una ventana por workspace, de forma que cada aplicación tuviera su propio lugar.</p>
+<p>Para conseguirlo, configuré una anchura predeterminada del 100 %:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">layout {
+  gaps 16
+
+  center-focused-column &#34;never&#34;
+
+  preset-column-widths {
+    proportion 0.33333
+    proportion 0.5
+    proportion 0.66667
+  }
+  default-column-width {
+    proportion 1.0
+  }
+  focus-ring {
+    off
+  }
+  border {
+    off
+  }
+  shadow {
+    softness 30
+    spread 5
+    offset x=0 y=5
+    color &#34;#0007&#34;
+  }
+}
+</code></pre><p>La anchura predeterminada hace que cada nueva columna ocupe todo el espacio disponible.</p>
+<p>También desactivé el indicador de foco y los bordes de las ventanas. No necesitaba un contorno de color demasiado llamativo y prefería mantener una apariencia discreta.</p>
+<p>Conservé las sombras para dar algo de profundidad a las ventanas.</p>
+<p>Las proporciones adicionales me permiten cambiar puntualmente la anchura de una columna cuando lo necesito.</p>
+<h3 id="-organizando-los-espacios-de-trabajo">◈ Organizando los espacios de trabajo</h3>
+<p>En Hyprland ya tenía una distribución bastante definida de mis aplicaciones. Quería conservarla en Niri para no tener que cambiar mis hábitos.</p>
+<p>La organización quedaría de la siguiente manera:</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: center">Espacio</th>
+          <th style="text-align: left">Aplicación</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: center">1</td>
+          <td style="text-align: left">LibreWolf</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">2</td>
+          <td style="text-align: left">Kitty</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">3</td>
+          <td style="text-align: left">Midnight Commander</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">4</td>
+          <td style="text-align: left">Thunar</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">5</td>
+          <td style="text-align: left">Geany</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">6</td>
+          <td style="text-align: left">Telegram</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">7</td>
+          <td style="text-align: left">Claws-Mail</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">8</td>
+          <td style="text-align: left">QEMU / Virt-Manager</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">9</td>
+          <td style="text-align: left">Feishin</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">10</td>
+          <td style="text-align: left">Calibre</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">11</td>
+          <td style="text-align: left">aMule</td>
+      </tr>
+      <tr>
+          <td style="text-align: center">12</td>
+          <td style="text-align: left">Espacio libre</td>
+      </tr>
+  </tbody>
+</table>
+<p>Definí los espacios de trabajo con sus nombres en <code>04-workspaces.kdl</code>:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">workspace &#34;1&#34;
+workspace &#34;2&#34;
+workspace &#34;3&#34;
+workspace &#34;4&#34;
+workspace &#34;5&#34;
+workspace &#34;6&#34;
+workspace &#34;7&#34;
+workspace &#34;8&#34;
+workspace &#34;9&#34;
+workspace &#34;10&#34;
+workspace &#34;11&#34;
+</code></pre><p>En Hyprland tenía un <em>workspace</em> adicional para utilizarlo en casos puntuales, si era necesario. Sin embargo, en Niri no tuve que crear ese workspace de trabajo número 12, porque el propio gestor crea automáticamente un workspace vacío al final.</p>
+<p>Esto también permitió solucionar un pequeño detalle visual con Waybar: al eliminar la declaración explícita del workspace 12, desapareció un espacio adicional que hacía que la barra mostrase un número que no esperaba.</p>
+<h3 id="-reglas-para-las-ventanas">◈ Reglas para las ventanas</h3>
+<p>El siguiente paso fue conseguir que cada aplicación se iniciase en su workspace correspondiente.</p>
+<p>Para ello utilicé las reglas de ventanas de Niri, que se encuentran en <code>05-window-rules.kdl</code>.</p>
+<p>Por ejemplo:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">window-rule {
+  match app-id=&#34;librewolf&#34;
+  open-on-workspace &#34;1&#34;
+}
+window-rule {
+  match app-id=&#34;kitty&#34;
+  open-on-workspace &#34;2&#34;
+}
+window-rule {
+  match app-id=&#34;geany&#34;
+  open-on-workspace &#34;5&#34;
+}
+window-rule {
+  match app-id=&#34;claws-mail&#34;
+  open-on-workspace &#34;7&#34;
+}
+window-rule {
+  match app-id=&#34;thunar&#34;
+  open-on-workspace &#34;4&#34;
+}
+</code></pre><p>También añadí reglas para Telegram, Virt-Manager, Midnight Commander y aMule.</p>
+<p>Algunas aplicaciones necesitan un tratamiento especial. Por ejemplo, los diálogo para cambiar el nombre de un archivo en Thunar debía abrirse como una ventana flotante:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">window-rule {
+  match app-id=&#34;^thunar$&#34; title=&#34;^Rename &#34;
+  open-floating true
+}
+</code></pre><p>También configuré <code>btm</code> para que se abriera como ventana flotante y con un tamaño determinado:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">window-rule {
+  match app-id=&#34;btm&#34;
+  open-floating true
+  default-column-width { fixed 1200; }
+  default-window-height { fixed 700; }
+}
+</code></pre><p>Durante las pruebas comprobé el comportamiento de varias ventanas secundarias:</p>
+<ul>
+<li>El diálogo para renombrar archivos de Thunar.</li>
+<li>Las confirmaciones al eliminar archivos.</li>
+<li>El diálogo para guardar documentos de Geany.</li>
+<li>La ventana para redactar un correo en Claws-Mail.</li>
+<li>La confirmación de salida de Claws-Mail.</li>
+</ul>
+<p>No todas necesitaron una regla específica, ya que Niri gestiona algunos de estos diálogos automáticamente.</p>
+<p>Un comportamiento que me gusta especialmente es el de Claws-Mail: al redactar un correo, la ventana aparece como una nueva columna a pantalla completa. Así puedo desplazarme horizontalmente entre el correo que estoy redactando y la ventana principal.</p>
+<h3 id="-migrando-los-atajos-de-teclado">◈ Migrando los atajos de teclado</h3>
+<p>No quería aprender una distribución de teclas completamente nueva. Por eso trasladé a Niri los atajos que ya utilizaba en Hyprland, adaptándolos a las acciones disponibles.</p>
+<p>Entre los principales atajos están:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Atajo</th>
+          <th style="text-align: left">Acción</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>Super + Return</code></td>
+          <td style="text-align: left">Abrir Kitty</td>
+      </tr>
+      <tr>
+          <td><code>Super + D</code></td>
+          <td style="text-align: left">Abrir Wofi</td>
+      </tr>
+      <tr>
+          <td><code>Super + Q</code></td>
+          <td style="text-align: left">Cerrar ventana</td>
+      </tr>
+      <tr>
+          <td><code>Alt + F4</code></td>
+          <td style="text-align: left">Cerrar ventana</td>
+      </tr>
+      <tr>
+          <td><code>Super + Shift + F</code></td>
+          <td style="text-align: left">Abrir LibreWolf</td>
+      </tr>
+      <tr>
+          <td><code>Super + T</code></td>
+          <td style="text-align: left">Abrir Midnight Commander</td>
+      </tr>
+      <tr>
+          <td><code>Super + Shift + T</code></td>
+          <td style="text-align: left">Abrir Thunar</td>
+      </tr>
+      <tr>
+          <td><code>Super + G</code></td>
+          <td style="text-align: left">Abrir Geany</td>
+      </tr>
+      <tr>
+          <td><code>Super + Shift + M</code></td>
+          <td style="text-align: left">Abrir Claws-Mail</td>
+      </tr>
+      <tr>
+          <td><code>Super + Shift + V</code></td>
+          <td style="text-align: left">Abrir Virt-Manager</td>
+      </tr>
+      <tr>
+          <td><code>Super + Shift + S</code></td>
+          <td style="text-align: left">Abrir Feishin</td>
+      </tr>
+      <tr>
+          <td><code>Super + Shift + E</code></td>
+          <td style="text-align: left">Salir de Niri</td>
+      </tr>
+      <tr>
+          <td><code>Super + L</code></td>
+          <td style="text-align: left">Bloquear la pantalla</td>
+      </tr>
+  </tbody>
+</table>
+<p>También conservé los controles de volumen mediante <code>wpctl</code>:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">XF86AudioRaiseVolume {
+  spawn &#34;wpctl&#34; &#34;set-volume&#34; &#34;@DEFAULT_AUDIO_SINK@&#34; &#34;5%+&#34;
+}
+XF86AudioLowerVolume {
+  spawn &#34;wpctl&#34; &#34;set-volume&#34; &#34;@DEFAULT_AUDIO_SINK@&#34; &#34;5%-&#34;
+}
+XF86AudioMute {
+  spawn &#34;wpctl&#34; &#34;set-mute&#34; &#34;@DEFAULT_AUDIO_SINK@&#34; &#34;toggle&#34;
+}
+</code></pre><p>Una de las diferencias a las que tuve que acostumbrarme fue la navegación entre columnas y workspace.</p>
+<p>Finalmente, decidí utilizar las flechas de esta manera:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">Super+Left {
+  focus-column-left
+}
+Super+Right {
+  focus-column-right
+}
+Super+Up {
+  focus-workspace-up
+}
+Super+Down {
+  focus-workspace-down
+}
+</code></pre><p>Así, las flechas izquierda y derecha permiten desplazarse entre columnas, mientras que arriba y abajo sirven para cambiar de workspace.</p>
+<p>También configuré los atajos para mover columnas y ventanas, cambiar la anchura de las columnas y alternar entre ventanas flotantes y en mosaico.</p>
+<p>Una pequeña diferencia respecto a mi configuración anterior fue la salida del gestor de ventanas. En lugar de mostrar una confirmación visual, preferí que Niri saliera directamente:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">Super+Shift+E {
+  quit skip-confirmation=true
+}
+</code></pre><h3 id="-inicio-automático-de-las-aplicaciones">◈ Inicio automático de las aplicaciones</h3>
+<p>Quería que, al iniciar Niri, aparecieran las aplicaciones que utilizo habitualmente, igual que sucedía con Hyprland.</p>
+<p>Para ello utilicé <code>10-applications.kdl</code>:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">spawn-at-startup &#34;librewolf&#34;
+
+spawn-sh-at-startup &#34;kitty -c \&#34;$HOME/.config/kitty/kitty.conf\&#34;&#34;
+
+spawn-sh-at-startup &#34;kitty --class=kitty-mc -c \&#34;$HOME/.config/kitty/kitty-mc.conf\&#34; -e mc&#34;
+
+spawn-at-startup &#34;thunar&#34;
+
+spawn-at-startup &#34;geany&#34;
+
+spawn-at-startup &#34;telegram&#34;
+
+spawn-at-startup &#34;claws-mail&#34;
+
+spawn-at-startup &#34;qemu&#34;
+
+spawn-at-startup &#34;amulegui&#34;
+</code></pre><p>En el caso de Kitty y Midnight Commander utilizo comandos específicos para conservar sus respectivas configuraciones.</p>
+<p>También hay que tener en cuenta que las reglas de ventanas y el inicio automático trabajan conjuntamente: una cosa es iniciar una aplicación y otra decidir en qué workspace debe aparecer.</p>
+<blockquote>
+<p><strong>Nota</strong></p>
+<p>Tengo que decir que me ha resultado más fácil gestionar el posicionamiento de las ventanas en Niri que en Hyprland.</p>
+</blockquote>
+<h2 id="-waybar-y-las-notificaciones">◇ Waybar y las notificaciones</h2>
+<p>No quería renunciar a Waybar. Es una de las herramientas que más utilizo para consultar rápidamente el estado del sistema.</p>
+<p>Mi configuración original de Waybar incluía módulos para:</p>
+<ul>
+<li>Espacios de trabajo.</li>
+<li>Ventana activa.</li>
+<li>CPU y memoria.</li>
+<li>Discos.</li>
+<li>Red.</li>
+<li>Temperatura.</li>
+<li>Volumen mediante WirePlumber.</li>
+<li>Actualizaciones.</li>
+<li>Papelera.</li>
+<li>Notificaciones.</li>
+<li>Bandeja del sistema.</li>
+</ul>
+<p>También utilizaba algunos scripts propios para consultar la temperatura, las actualizaciones y el estado de la papelera.</p>
+<p>Para evitar que los cambios en Niri afectasen a Hyprland, decidí mantener configuraciones independientes.</p>
+<p>La idea fue utilizar esta estructura:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/.config/waybar/
+</span></span><span style="display:flex;"><span>├── hyprland/
+</span></span><span style="display:flex;"><span>│   └── config.jsonc
+</span></span><span style="display:flex;"><span>├── niri/
+</span></span><span style="display:flex;"><span>│   └── config.jsonc
+</span></span><span style="display:flex;"><span>└── style.css
+</span></span></code></pre></div><p>De esta manera, puedo utilizar una configuración distinta para cada gestor de ventanas y compartir inicialmente la hoja de estilos.</p>
+<blockquote>
+<p><strong>Nota</strong></p>
+<p>Aunque me estoy planteando darle a Niri una configuración visual diferente para distinguirlo de Hyprland. Todavía estoy dándole vueltas y no tengo claro qué camino quiero seguir.</p>
+</blockquote>
+<p>En Niri, Waybar se inicia indicando explícitamente el archivo de configuración:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; vi waybar -c ~/.config/waybar/niri/config.jsonc -s ~/.config/waybar/style.css
+</span></span></code></pre></div><p>La diferencia principal está en los módulos específicos de cada gestor de ventanas: los de Hyprland deben sustituirse por sus equivalentes para Niri.</p>
+<p>Para las notificaciones mantuve Mako, que ya utilizaba anteriormente.</p>
+<h2 id="-cambiando-el-fondo-de-escritorio">◇ Cambiando el fondo de escritorio</h2>
+<p>En Hyprland utilizaba Hyprpaper para cambiar automáticamente el fondo de escritorio. Como no quería depender de herramientas específicas de Hyprland, opté por Swaybg.</p>
+<p>Instalé el paquete y preparé un pequeño script:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; sudo pacman -S swaybg
+</span></span></code></pre></div><p>El script se encuentra en:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user@apolo ~&gt; vi ~/.config/niri/scripts/wallpaper.sh
+</span></span></code></pre></div><p>Y que podeis consultarlo <a href="https://gist.ahnenerbe.duckdns.org/vsantos/7a4154ac9d794d15a358fb090d104fbe">aqui</a>. Su funcionamiento es sencillo:</p>
+<ol>
+<li>Busca imágenes en <code>~/.config/backgrounds</code>.</li>
+<li>Selecciona una imagen aleatoria.</li>
+<li>La establece como fondo mediante Swaybg.</li>
+<li>Espera diez minutos.</li>
+<li>Selecciona otra imagen y repite el proceso.</li>
+</ol>
+<p>La parte principal del script es:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>WALLPAPER_DIR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span>$HOME<span style="color:#e6db74">/.config/backgrounds&#34;</span>
+</span></span><span style="display:flex;"><span>OUTPUT<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;DP-4&#34;</span>
+</span></span><span style="display:flex;"><span>INTERVAL<span style="color:#f92672">=</span><span style="color:#ae81ff">600</span>
+</span></span></code></pre></div><p>El intervalo de 600 segundos equivale a diez minutos.</p>
+<p>También añadí una función de limpieza para cerrar el proceso anterior de Swaybg antes de iniciar el siguiente. Así evito acumular procesos innecesarios.</p>
+<h2 id="-bloqueo-de-pantalla-e-inactividad">◇ Bloqueo de pantalla e inactividad</h2>
+<p>Para bloquear la pantalla quería conservar una apariencia similar a la que tenía con Hyprlock, pero sin depender de herramientas específicas de Hyprland.</p>
+<p>Probé GTKLock y preparé su configuración en:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>~/.config/gtklock/
+</span></span><span style="display:flex;"><span>├── config.ini
+</span></span><span style="display:flex;"><span>├── layout.xml
+</span></span><span style="display:flex;"><span>└── style.css
+</span></span></code></pre></div><p>En <code>config.ini</code> definí el tema GTK, el formato de hora y fecha, el fondo de pantalla y los archivos de estilo:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[main]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">gtk-theme</span><span style="color:#f92672">=</span><span style="color:#e6db74">Nordic</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">time-format</span><span style="color:#f92672">=</span><span style="color:#e6db74">%H:%M</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">date-format</span><span style="color:#f92672">=</span><span style="color:#e6db74">%A, %d de %B</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">background</span><span style="color:#f92672">=</span><span style="color:#e6db74">/home/vsantos/.config/hypr/background/login.jpg</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">style</span><span style="color:#f92672">=</span><span style="color:#e6db74">/home/vsantos/.config/gtklock/style.css</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">layout</span><span style="color:#f92672">=</span><span style="color:#e6db74">/home/vsantos/.config/gtklock/layout.xml</span>
+</span></span></code></pre></div><p>La idea era mantener una pantalla de bloqueo sencilla, con una estética coherente con el resto del escritorio.</p>
+<p>Para gestionar el bloqueo automático instalé Swayidle.</p>
+<p>La configuración quedó en <code>09-idle.kdl</code>:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">spawn-sh-at-startup &#34;swayidle -w timeout 300 &#39;gtklock&#39; resume &#39;notify-send \&#34;Bienvenido de nuevo\&#34;&#39;&#34;
+</code></pre><p>Con esta configuración, después de cinco minutos de inactividad se ejecuta GTKLock. Cuando vuelvo a la sesión, recibo una notificación de bienvenida.</p>
+<p>También añadí un atajo de teclado para bloquear manualmente la pantalla:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">Super+L {
+  spawn &#34;gtklock&#34;
+}
+</code></pre><p>Comprobé tanto el bloqueo manual como el automático y el comportamiento al volver a utilizar el equipo.</p>
+<h2 id="-capturas-de-pantalla">◇ Capturas de pantalla</h2>
+<p>Para las capturas de pantalla aproveché las acciones nativas de Niri, evitando tener que mantener los comandos de Grim y Slurp que utilizaba en Hyprland.</p>
+<p>Configuré las siguientes acciones:</p>
+<ul>
+<li><code>Print</code>: captura de toda la pantalla.</li>
+<li><code>Shift + Print</code>: captura de una región seleccionada.</li>
+</ul>
+<p>También definí una ruta para guardar las imágenes:</p>
+<pre tabindex="0"><code class="language-kdl" data-lang="kdl">screenshot-path &#34;~/Pictures/screenshot-%Y-%m-%d-%H-%M-%S.png&#34;
+</code></pre><p>Preparé el directorio correspondiente:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; mkdir -p ~/Pictures
+</span></span></code></pre></div><p>Así, las capturas quedan organizadas en una carpeta independiente.</p>
+<h2 id="-validación-y-pruebas">◇ Validación y pruebas</h2>
+<p>Una vez terminada la configuración inicial, utilicé la herramienta de validación de Niri:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; niri validate
+</span></span></code></pre></div><p>Esto permite detectar errores en los archivos de configuración antes de utilizarlos.</p>
+<p>Después fui probando las diferentes partes del escritorio:</p>
+<ul>
+<li>Inicio de las aplicaciones.</li>
+<li>Distribución de las ventanas.</li>
+<li>Reglas para los diálogos.</li>
+<li>Navegación entre espacios de trabajo.</li>
+<li>Atajos de teclado.</li>
+<li>Volumen.</li>
+<li>Capturas de pantalla.</li>
+<li>Cambio automático del fondo.</li>
+<li>Bloqueo manual y por inactividad.</li>
+<li>Notificaciones.</li>
+</ul>
+<p>No quería añadir funciones por el simple hecho de que estuvieran disponibles. Prefería comprobar primero que las necesidades que ya tenía cubiertas en Hyprland funcionasen correctamente en Niri.</p>
+<h2 id="-qué-he-decidido-no-incorporar">◇ Qué he decidido no incorporar</h2>
+<p>Como supongo que ya sabéis, soy un ferviente seguidor de <strong>atareao</strong> 😇 y de todos sus artículos. Tiene uno que habla de <a href="https://atareao.es/podcast/la-mejor-experiencia-de-un-tiling-window-manager-dankmaterialshell-y-niri">Niri</a> y que está utilizando a través de <a href="https://github.com/duxlabs-dev/dux-shell">DMS DankMaterialShell</a>, que integra diferentes elementos visuales y funcionales en un mismo entorno basado en Quickshell.</p>
+<p>Aunque resulta interesante, decidí no utilizarlo.</p>
+<p>Mi intención no era sustituir las herramientas independientes que ya utilizaba por una solución más integrada. Quería seguir teniendo Waybar, Wofi y Mako como aplicaciones separadas, con sus propios archivos de configuración.</p>
+<p>También me gustaba la idea de tener alguna animación o incorporar funciones adicionales, pero tenían que aportarme alguna utilidad. Si no, tampoco me interesaba tenerlas.</p>
+<p>La configuración debía seguir siendo sencilla y funcional.</p>
+<h2 id="-problemas-encontrados">◇ Problemas encontrados</h2>
+<p>He tenido algunos pequeños problemas durante la migración, pero todos se han podido solucionar rápidamente: errores en las configuraciones, scripts mal creados, etc. En definitiva, cosas fáciles de resolver, a excepción de un problema que todavía estoy intentando solucionar.</p>
+<h3 id="-problemas-al-apagar-y-reiniciar-con-niri-y-ly">◈ Problemas al apagar y reiniciar con Niri y Ly</h3>
+<p>He buscado información al respecto y también he abierto una consulta en el repositorio de Niri para explicar el problema. La respuesta que he recibido de su creador ha sido bastante escueta:</p>
+<p>«There is a lot more compositors than just hyprland to test.»</p>
+<p>Una respuesta 😡 que, sinceramente, no aporta demasiado a la hora de intentar solucionar el problema. Mi consulta no pretendía comparar Niri con otros gestores de ventanas, sino explicar que, utilizando el mismo equipo y la misma configuración de Ly, Hyprland permite apagar y reiniciar el sistema correctamente, mientras que Niri no.</p>
+<p>De momento, sigo sin encontrar una solución. Por lo que he podido comprobar, el problema aparece únicamente después de utilizar Niri, así que continuaré investigándolo.</p>
+<p><strong>Aquí lanzo una pregunta al mundo: ¿tenéis vosotros este problema? ¿Cómo lo habéis solucionado?</strong></p>
+<h2 id="-conclusión">◇ Conclusión</h2>
+<p>La migración de Hyprland a Niri ha sido más una adaptación que una sustitución completa.</p>
+<p>He podido conservar buena parte de mis aplicaciones y de mis hábitos de trabajo, aunque cambiando la manera de organizar las ventanas y los espacios de trabajo.</p>
+<p>Una de las ventajas de haber mantenido ambos gestores instalados es que puedo utilizar Hyprland cuando lo necesite y continuar probando Niri sin prisas.</p>
+<p>La configuración inicial ya está terminada y ahora toca utilizarla durante unos días para comprobar cómo encaja realmente en mi rutina.</p>
+<p>No se trata de conseguir el escritorio más espectacular ni de incorporar todas las funciones disponibles. Lo que busco es un entorno sencillo, cómodo y adaptado a mi manera de trabajar.</p>
+<p>Y, de momento, Niri parece una alternativa bastante interesante.</p>
+<h4 id="-referencia">◇ Referencia</h4>
+<ul>
+<li><a href="https://github.com/hyprwm/Hyprland/issues/6186">Native Lua Config Support</a></li>
+<li><a href="https://www.reddit.com/r/hyprland/comments/1t8k5rc/anyone_else_hate_that_hyprland_is_moving_to_lua">Anyone else hate that Hyprland is moving to lua?</a></li>
+<li><a href="https://github.com/niri-wm/niri">Niri</a></li>
+<li><a href="https://github.com/niri-wm/niri/issues/4383">niri-session persists after restarting display manager </a></li>
+<li><a href="https://atareao.es/podcast/la-mejor-experiencia-de-un-tiling-window-manager-dankmaterialshell-y-niri">La mejor experiencia de un Tiling Window Manager. DankMaterialShell y Niri</a></li>
+<li><a href="https://github.com/duxlabs-dev/dux-shell">Dux Modular Shell</a></li>
+</ul>
+
+  </section>
+</article>
+
+  </main>
+  
+
+<footer class="site-footer">
+  <p class="footer-left">
+    2008 - 2026 Vctrsnts
+  </p>
+  
+  <p class="footer-right">
+    <a href="/licence/">
+      <img src="/images/LRD-80x15.svg" alt="Licencia" width="80" height="15">
+    </a>
+  </p>
+  
+</footer>
+
+</body>
+</html>
