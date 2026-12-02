@@ -2,20 +2,32 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Traefik on Si lo haces, hazlo bien!</title>
-    <link>https://vctrsnts.codeberg.page/tags/traefik/</link>
+    <link>https://vctrsnts.github.io/tags/traefik/</link>
     <description>Recent content in Traefik on Si lo haces, hazlo bien!</description>
     <generator>Hugo</generator>
     <language>es</language>
     
     
     
-    <lastBuildDate>Fri, 13 Nov 2026 00:00:00 +0100</lastBuildDate><atom:link href="https://vctrsnts.codeberg.page/tags/traefik/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0100</lastBuildDate><atom:link href="https://vctrsnts.github.io/tags/traefik/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Tips sobre traefik</title>
+      <link>https://vctrsnts.github.io/posts/2026-12-02-mejoras-traefik/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0100</pubDate>
+      
+      <guid>https://vctrsnts.github.io/posts/2026-12-02-mejoras-traefik/</guid>
+      <description>&lt;p&gt;Este va a ser un artículo corto, porque únicamente explicaré un pequeño TIP sobre cómo gestionar los &lt;code&gt;.log&lt;/code&gt; de Traefik, o lo que es lo mismo, lo que he hecho con ellos en mi VPS.&lt;/p&gt;&#xA;&lt;h2 id=&#34;-introducción&#34;&gt;◇ Introducción&lt;/h2&gt;&#xA;&lt;p&gt;Todo está muy bien cuando tienes tu propio VPS con un proxy inverso, que en mi caso es Traefik, y todo funciona de maravilla. Pero, cada vez que echas un vistazo a los logs de Traefik, en mi caso &lt;code&gt;access.log&lt;/code&gt;, ves que el archivo va creciendo y que no hay nada que controle su tamaño. Y más cuando te encuentras con que ya ocupa &lt;strong&gt;450 MB&lt;/strong&gt;.&lt;/p&gt;</description>
+      <category>vps</category>
+      <category>traefik</category>
+      <category>systemd</category>
+    </item>
+    
     <item>
       <title>Podman rootless: recuperando las IP reales con Traefik</title>
-      <link>https://vctrsnts.codeberg.page/posts/2026-11-13-podman-traefik-umami/</link>
+      <link>https://vctrsnts.github.io/posts/2026-11-13-podman-traefik-umami/</link>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0100</pubDate>
       
-      <guid>https://vctrsnts.codeberg.page/posts/2026-11-13-podman-traefik-umami/</guid>
+      <guid>https://vctrsnts.github.io/posts/2026-11-13-podman-traefik-umami/</guid>
       <description>&lt;p&gt;Sabes ese problema que viene a buscarte y que piensas que va a ser muy fácil de solucionar, que en un &lt;em&gt;plis-plas&lt;/em&gt; lo habrás resuelto. Que tocas aquí, modificas allá y listo. Pues ya te puedo decir que este no es de esos que puedes resolver en 5 minutos. Para este necesitas, como mínimo, un mes, que es lo que he tardado yo en dar con la solución y llegar hasta aquí.&lt;/p&gt;</description>
       <category>Podman</category>
       <category>Traefik</category>

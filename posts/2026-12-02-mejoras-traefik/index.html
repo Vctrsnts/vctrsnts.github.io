@@ -1,0 +1,304 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>
+
+Tips sobre traefik
+
+</title>
+
+<link rel="canonical" href="https://vctrsnts.github.io/posts/2026-12-02-mejoras-traefik/">
+
+
+
+
+
+
+<meta name="description" content="Scripts, ayudas, consejos sobre este Proxy Inverso: Traefik">
+
+
+
+
+
+<meta name="author" content="Vctrsnts">
+<meta property="article:author" content="Vctrsnts">
+
+
+
+
+
+<link rel="me" href="https://mastodon.online/@vsantos">
+
+
+
+<link rel="me" href="https://codeberg.org/vctrsnts">
+
+
+
+<link rel="me" href="https://github.com/vctrsnts">
+
+
+
+<link rel="me" href="https://bsky.app/profile/vctrsnts.bsky.social">
+
+
+
+<meta name="fediverse:creator" content="@vsantos@mastodon.online">
+
+
+
+<link rel="me" href="https://app.wafrn.net/blog/vctrsnts">
+
+
+
+
+<meta property="og:title" content="Tips sobre traefik">
+<meta property="og:description" content="Scripts, ayudas, consejos sobre este Proxy Inverso: Traefik">
+<meta property="og:url" content="https://vctrsnts.github.io/posts/2026-12-02-mejoras-traefik/">
+<meta property="og:site_name" content="Si lo haces, hazlo bien!">
+
+
+<meta property="og:type" content="article">
+
+
+<meta property="article:published_time" content="2026-12-02T00:00:00&#43;01:00">
+
+
+
+
+<meta property="article:tag" content="vps">
+
+<meta property="article:tag" content="traefik">
+
+<meta property="article:tag" content="systemd">
+
+
+
+
+
+
+<meta property="og:image" content="https://vctrsnts.github.io/images/logo_post.png">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tips sobre traefik">
+<meta name="twitter:description" content="Scripts, ayudas, consejos sobre este Proxy Inverso: Traefik">
+
+
+<meta name="twitter:image" content="https://vctrsnts.github.io/images/logo_post.png">
+
+
+
+
+
+
+<link rel="icon" href="/images/favicon.ico">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+
+<script defer
+        src="https://umami.ahnenerbe.duckdns.org/script.js"
+        data-website-id="6608b7e7-8981-44c1-965f-4266bfc3bab5">
+</script>
+
+
+</head>
+<body>
+  
+
+<header class="site-header">
+  <a class="site-title" href="/">
+    ▍>_ Si lo haces, hazlo bien!
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="/posts/">Posts</a>
+    <a href="/colophon/">Colophon</a>
+    <a href="/search/">Search</a>
+    <a href="/index.xml">Feed</a>
+  </nav>
+</header>
+
+  <main>
+    
+
+<article class="h-entry">
+  <header class="post-header">
+    <h1 class="p-name">Tips sobre traefik</h1>
+    <p class="meta">
+      <time class="dt-published" datetime="2026-12-02">
+        2026-12-02
+      </time>
+      · 5 min
+      
+      
+        · <a class="p-category" href="/categories/self-hosting/">@self-hosting</a>
+      
+
+      
+        ·
+        <a href="/tags/vps/">#vps</a> <a href="/tags/traefik/">#traefik</a> <a href="/tags/systemd/">#systemd</a>
+      
+
+      
+    </p>
+  </header>
+
+  <section class="e-content">
+    <p>Este va a ser un artículo corto, porque únicamente explicaré un pequeño TIP sobre cómo gestionar los <code>.log</code> de Traefik, o lo que es lo mismo, lo que he hecho con ellos en mi VPS.</p>
+<h2 id="-introducción">◇ Introducción</h2>
+<p>Todo está muy bien cuando tienes tu propio VPS con un proxy inverso, que en mi caso es Traefik, y todo funciona de maravilla. Pero, cada vez que echas un vistazo a los logs de Traefik, en mi caso <code>access.log</code>, ves que el archivo va creciendo y que no hay nada que controle su tamaño. Y más cuando te encuentras con que ya ocupa <strong>450 MB</strong>.</p>
+<p>No hay ningún mecanismo, ni en el propio Traefik ni en el contenedor donde está instalado, que controle el tamaño de este archivo. Así que te preguntas: ¿qué puedes hacer con ello? 🤔</p>
+<p>Y es aquí donde aparece el maravilloso mundo de <a href="https://man7.org/linux/man-pages/man8/logrotate.8.html">logrotate</a>, una herramienta que permite gestionar automáticamente el tamaño de los logs sin necesidad de reiniciar Traefik.</p>
+<p>No voy a explicar su funcionamiento, porque podéis encontrar mucha información por el <em>ancho y vasto mar del conocimiento</em>.</p>
+<p>La solución es sencilla y no requiere modificar el contenedor ni su configuración de Quadlet.</p>
+<h2 id="-comprobar-que-tenemos-logrotate">◇ Comprobar que tenemos logrotate</h2>
+<p>Lo primero, y antes de nada, es verificar si tenemos <code>logrotate</code> instalado:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; which logrotate
+</span></span></code></pre></div><p>En mi caso, verifiqué que ya lo tenía disponible en mi VPS.</p>
+<h2 id="-crear-la-configuración-de-logrotate">◇ Crear la configuración de logrotate</h2>
+<p>Una vez comprobado esto, pasamos a crear la configuración. Recordad que estoy utilizando Podman en modo rootless y que gestiono Traefik mediante Quadlet. Por ello, el archivo de logs, en mi caso, está almacenado en el directorio personal del usuario:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user@apolo ~&gt; ~/.local/share/containers/traefik/logs/access.log
+</span></span></code></pre></div><p>Una vez localizado el archivo de logs de Traefik, pasamos a crear el directorio que contendrá la configuración de <code>logrotate</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; mkdir -p ~/.config/logrotate
+</span></span></code></pre></div><p>Posteriormente, editamos o creamos el archivo <code>traefik</code>, que se encargará de gestionar los logs:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; vi ~/.config/logrotate/traefik
+</span></span></code></pre></div><blockquote>
+<p><strong>Nota</strong></p>
+<p>Yo lo he llamado <code>traefik</code>, pero vosotros podéis ponerle el nombre que queráis.</p>
+</blockquote>
+<p>Para finalizar, añadimos las instrucciones para gestionar el log. En mi caso, son las siguientes:</p>
+<pre tabindex="0"><code class="language-conf" data-lang="conf">/home/myUser/.local/share/containers/traefik/logs/access.log {
+    size 50M
+    rotate 2
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}
+</code></pre><h3 id="-contenido-de-traefik">◈ Contenido de <code>traefik</code></h3>
+<p>A continuación, os explico para qué sirve cada instrucción:</p>
+<ul>
+<li><code>size 50M</code>: establece el tamaño a partir del cual se realizará la rotación.</li>
+<li><code>rotate 2</code>: conserva dos archivos antiguos.</li>
+<li><code>compress</code>: comprime los archivos rotados.</li>
+<li><code>delaycompress</code>: retrasa la compresión hasta la siguiente rotación.</li>
+<li><code>missingok</code>: no genera errores si el archivo no existe.</li>
+<li><code>notifempty</code>: evita rotar archivos vacíos.</li>
+<li><code>copytruncate</code>: copia el contenido del archivo y después lo vacía, sin necesidad de reiniciar Traefik.</li>
+</ul>
+<p>Esta última opción resulta especialmente interesante porque permite mantener Traefik funcionando mientras se realiza la rotación.</p>
+<p>Hay que tener presente que <code>copytruncate</code> puede perder alguna entrada si se escribe justo durante el proceso de copia y vaciado.</p>
+<h2 id="-comprobar-la-configuración">◇ Comprobar la configuración</h2>
+<p>Antes de ejecutar la rotación, podemos comprobar que la configuración es correcta mediante una simulación:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; mkdir -p ~/.local/state
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>user@apolo ~&gt; logrotate -d <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -s ~/.local/state/logrotate-traefik.status <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  ~/.config/logrotate/traefik
+</span></span></code></pre></div><p>La opción <code>-d</code> activa el modo de depuración y no realiza cambios.</p>
+<p>Si todo está correcto, podemos ejecutar la rotación real:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; logrotate -v -f <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  -s ~/.local/state/logrotate-traefik.status <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  ~/.config/logrotate/traefik
+</span></span></code></pre></div><p>La opción <code>-f</code> fuerza la rotación, independientemente de que se haya alcanzado el umbral establecido.</p>
+<h2 id="-automatizar-la-rotación-con-systemd">◇ Automatizar la rotación con systemd</h2>
+<p>Una vez comprobado que todo funciona correctamente y que tenemos configurado <code>logrotate</code>, necesitamos que se ejecute periódicamente.</p>
+<p>Para ello, vamos a utilizar un servicio y un temporizador de systemd a nivel de usuario.</p>
+<blockquote>
+<p><strong>Nota</strong></p>
+<p>Ya he hablado de <code>systemd</code> y los <em>timers</em> en diferentes <a href="/tags/systemd">artículos</a>.</p>
+</blockquote>
+<p>Primero, creamos el directorio:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; mkdir -p ~/.config/systemd/user
+</span></span></code></pre></div><p>Creamos el servicio:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; vi ~/.config/systemd/user/traefik-logrotate.service
+</span></span></code></pre></div><p>Con este contenido:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Unit]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Description</span><span style="color:#f92672">=</span><span style="color:#e6db74">Rotate Traefik access logs</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Service]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Type</span><span style="color:#f92672">=</span><span style="color:#e6db74">oneshot</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/sbin/logrotate -s %h/.local/state/logrotate-traefik.status %h/.config/logrotate/traefik</span>
+</span></span></code></pre></div><p>A continuación, creamos el temporizador:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; vi ~/.config/systemd/user/traefik-logrotate.timer
+</span></span></code></pre></div><p>Y añadimos:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Unit]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Description</span><span style="color:#f92672">=</span><span style="color:#e6db74">Periodic Traefik access log rotation</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Timer]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">OnCalendar</span><span style="color:#f92672">=</span><span style="color:#e6db74">*-*-* 00,12:00:00</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Persistent</span><span style="color:#f92672">=</span><span style="color:#e6db74">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Install]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">WantedBy</span><span style="color:#f92672">=</span><span style="color:#e6db74">timers.target</span>
+</span></span></code></pre></div><p>En este caso, utilizamos dos directivas:</p>
+<ul>
+<li><code>OnCalendar=*-*-* 00,12:00:00</code>: establece el calendario de ejecución. En nuestro caso, el servicio se ejecutará todos los días a las 00:00 y a las 12:00, es decir, dos veces al día.</li>
+<li><code>Persistent=true</code>: permite recuperar una ejecución que se haya perdido mientras el temporizador estaba inactivo. Por ejemplo, si el VPS estaba apagado a las 00:00, al volver a arrancar systemd ejecutará el servicio pendiente.</li>
+</ul>
+<p>De esta forma, comprobamos el tamaño de <code>access.log</code> dos veces al día y evitamos perder una ejecución simplemente porque el servidor estuviera apagado en el momento programado.</p>
+<p>Por último, recargamos la configuración de systemd y activamos el temporizador:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; systemctl --user daemon-reload
+</span></span><span style="display:flex;"><span>user@apolo ~&gt; systemctl --user enable --now traefik-logrotate.timer
+</span></span></code></pre></div><h3 id="-comprobar-que-funciona">◈ Comprobar que funciona</h3>
+<p>Podemos consultar el estado del temporizador:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; systemctl --user status traefik-logrotate.timer
+</span></span></code></pre></div><p>Y comprobar cuándo tendrá lugar la próxima ejecución:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; systemctl --user list-timers traefik-logrotate.timer
+</span></span></code></pre></div><p>También podemos consultar el resultado de las ejecuciones del servicio:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; systemctl --user status traefik-logrotate.service
+</span></span></code></pre></div><h2 id="-mantener-los-servicios-activos-sin-iniciar-sesión">◇ Mantener los servicios activos sin iniciar sesión</h2>
+<p>Hay un detalle importante cuando utilizamos servicios y temporizadores de systemd a nivel de usuario.</p>
+<p>Por defecto, el gestor de systemd del usuario puede detenerse cuando cerramos la sesión. Para evitarlo, podemos habilitar el <em>lingering</em> de systemd.</p>
+<p>En nuestro caso, ejecutamos:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; sudo loginctl enable-linger myUser
+</span></span></code></pre></div><p>Esto permite que el gestor de systemd del usuario se inicie durante el arranque del sistema y permanezca activo aunque no haya ninguna sesión abierta.</p>
+<p>Podemos comprobar que está habilitado mediante:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>user@apolo ~&gt; loginctl show-user myUser -p Linger
+</span></span></code></pre></div><p>Si obtenemos:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>user@apolo ~&gt; Linger=yes
+</span></span></code></pre></div><p>Está correctamente configurado. De esta forma, nuestro temporizador de <code>logrotate</code> podrá ejecutarse automáticamente, incluso cuando no estemos conectados al VPS.</p>
+<h2 id="-conclusión">◇ Conclusión</h2>
+<p>Con esta configuración conseguimos mantener controlado el tamaño de los <em>access logs</em> de Traefik sin añadir complejidad a nuestra instalación.</p>
+<p>En mi caso, he optado por un umbral de 50 MB, conservar dos archivos antiguos y realizar las comprobaciones cada doce horas.</p>
+<p>Una solución sencilla, especialmente útil cuando utilizamos Traefik con Podman y Quadlet en un VPS personal.</p>
+<h4 id="-referencia">◇ Referencia</h4>
+<ul>
+<li><a href="https://man7.org/linux/man-pages/man8/logrotate.8.html">logrotate(8)</a></li>
+<li><a href="https://atareao.es/ubuntu/rotado-de-logs-con-logrotate">Rotado de logs con logrotate</a></li>
+</ul>
+
+  </section>
+</article>
+
+  </main>
+  
+
+<footer class="site-footer">
+  <p class="footer-left">
+    2008 - 2026 Vctrsnts
+  </p>
+  
+  <p class="footer-right">
+    <a href="/licence/">
+      <img src="/images/LRD-80x15.svg" alt="Licencia" width="80" height="15">
+    </a>
+  </p>
+  
+</footer>
+
+</body>
+</html>
