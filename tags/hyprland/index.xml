@@ -2,21 +2,21 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Hyprland on Si lo haces, hazlo bien!</title>
-    <link>https://vctrsnts.github.io/tags/hyprland/</link>
+    <link>https://vctrsnts.codeberg.page/tags/hyprland/</link>
     <description>Recent content in Hyprland on Si lo haces, hazlo bien!</description>
     <generator>Hugo</generator>
     <language>es</language>
     
     
     
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0100</lastBuildDate><atom:link href="https://vctrsnts.github.io/tags/hyprland/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0100</lastBuildDate><atom:link href="https://vctrsnts.codeberg.page/tags/hyprland/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>De Hyprland a Niri: migración, instalación y configuración</title>
-      <link>https://vctrsnts.github.io/posts/2026-11-28-hyprland-niri/</link>
+      <link>https://vctrsnts.codeberg.page/posts/2026-11-28-hyprland-niri/</link>
       <pubDate>Sat, 28 Nov 2026 00:00:00 +0100</pubDate>
       
-      <guid>https://vctrsnts.github.io/posts/2026-11-28-hyprland-niri/</guid>
-      <description>&lt;p&gt;Este es un nuevo artículo, aunque un poco alejado de lo que he publicado últimamente. En él explicaré la migración de Hyprland a Niri, el gestor de ventanas que venía utilizando desde mis inicios en &lt;a href=&#34;https://vctrsnts.github.io/posts/2025-11-04-arch-debian&#34;&gt;Arch Linux&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;-introducción&#34;&gt;◇ Introducción&lt;/h2&gt;&#xA;&lt;p&gt;Después de utilizar Hyprland en Arch Linux, y viendo los últimos &lt;a href=&#34;https://github.com/hyprwm/Hyprland/issues/6186&#34;&gt;movimientos&lt;/a&gt; de su creador, me propuse probar una alternativa. Y esa alternativa no es otra que &lt;strong&gt;Niri&lt;/strong&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Como he explicado en otros &lt;a href=&#34;https://vctrsnts.github.io/posts/2025-09-15-i3wm-sway-1&#34;&gt;artículos&lt;/a&gt;, ya había utilizado &lt;strong&gt;I3-wm&lt;/strong&gt; y &lt;strong&gt;Sway&lt;/strong&gt;, y esos conocimientos me facilitaron dar el salto a Hyprland. Además, conseguí mantener un escritorio bastante sencillo, con una distribución de aplicaciones adaptada a mi forma de trabajar.&lt;/p&gt;</description>
+      <guid>https://vctrsnts.codeberg.page/posts/2026-11-28-hyprland-niri/</guid>
+      <description>&lt;p&gt;Este es un nuevo artículo, aunque un poco alejado de lo que he publicado últimamente. En él explicaré la migración de Hyprland a Niri, el gestor de ventanas que venía utilizando desde mis inicios en &lt;a href=&#34;https://vctrsnts.codeberg.page/posts/2025-11-04-arch-debian&#34;&gt;Arch Linux&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;-introducción&#34;&gt;◇ Introducción&lt;/h2&gt;&#xA;&lt;p&gt;Después de utilizar Hyprland en Arch Linux, y viendo los últimos &lt;a href=&#34;https://github.com/hyprwm/Hyprland/issues/6186&#34;&gt;movimientos&lt;/a&gt; de su creador, me propuse probar una alternativa. Y esa alternativa no es otra que &lt;strong&gt;Niri&lt;/strong&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Como he explicado en otros &lt;a href=&#34;https://vctrsnts.codeberg.page/posts/2025-09-15-i3wm-sway-1&#34;&gt;artículos&lt;/a&gt;, ya había utilizado &lt;strong&gt;I3-wm&lt;/strong&gt; y &lt;strong&gt;Sway&lt;/strong&gt;, y esos conocimientos me facilitaron dar el salto a Hyprland. Además, conseguí mantener un escritorio bastante sencillo, con una distribución de aplicaciones adaptada a mi forma de trabajar.&lt;/p&gt;</description>
       <category>Niri</category>
       <category>Hyprland</category>
       <category>Arch</category>
@@ -24,10 +24,10 @@
     
     <item>
       <title>Hola Arch Linux. Adiós Debian GNU/Linux</title>
-      <link>https://vctrsnts.github.io/posts/2025-11-04-arch-debian/</link>
+      <link>https://vctrsnts.codeberg.page/posts/2025-11-04-arch-debian/</link>
       <pubDate>Tue, 04 Nov 2025 00:00:00 +0100</pubDate>
       
-      <guid>https://vctrsnts.github.io/posts/2025-11-04-arch-debian/</guid>
+      <guid>https://vctrsnts.codeberg.page/posts/2025-11-04-arch-debian/</guid>
       <description>&lt;p&gt;Todas las despedidas son amargas. Siento decirlo, pero 😭 así no, Debian GNU/Linux me has fallado. Nuestra relación de más de 25 años no tendría que haber acabado de esta manera. Tan abrupta y repentinamente.&lt;/p&gt;&#xA;&lt;p&gt;Pero así ha sido, un desencuentro con respecto a &lt;a href=&#34;https://hypr.land/&#34;&gt;hyprland&lt;/a&gt;, que entiendo que en &lt;strong&gt;stable&lt;/strong&gt; estén los paquetes estables y a prueba de fallos (con lo que conlleva, versiones un poco antiguas), pero no puede ser que en &lt;strong&gt;unstable&lt;/strong&gt; esté aún la versión &lt;strong&gt;0.41.1&lt;/strong&gt; y, en cambio, la oficial (cuando estoy escribiendo este artículo) sea la &lt;strong&gt;0.51.1&lt;/strong&gt;. Esto no está bien&amp;hellip;&lt;/p&gt;</description>
       <category>Hyprland</category>
       <category>Arch</category>
